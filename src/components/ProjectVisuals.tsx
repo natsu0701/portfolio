@@ -15,6 +15,8 @@ import problem from "@/assets/amhobox/problem.webp";
 import affinity from "@/assets/amhobox/affinity.webp";
 import menu from "@/assets/amhobox/menu.webp";
 import system from "@/assets/amhobox/system.webp";
+import figmaThumbnail from "@/assets/figma-bloom/thumbnail.webp";
+import figmaBoard from "@/assets/figma-bloom/board.webp";
 import { WorkVisuals } from "@/components/WorkVisuals";
 import { Icon } from "@/components/m3";
 
@@ -153,6 +155,19 @@ function ImageFrames({ frames }: { frames: Frame[] }) {
   );
 }
 
+const figmaFrames: Frame[] = [
+  {
+    src: figmaThumbnail,
+    alt: "피우고, 그리고, 마무리! 썸네일. 온실 잔디 위를 오가는 피그마 도형과 Han Dayoung 프레임.",
+    caption: "썸네일",
+  },
+  {
+    src: figmaBoard,
+    alt: "피우고, 그리고, 마무리! 전체 보드. 피그마 소개, 스토리보드, 스타일 프레임, 크레딧.",
+    caption: "전체 보드",
+  },
+];
+
 function UniBotVisuals() {
   return <ImageFrames frames={uniFrames} />;
 }
@@ -161,8 +176,13 @@ function AmhoboxVisuals() {
   return <ImageFrames frames={amhoFrames} />;
 }
 
+function FigmaBloomVisuals() {
+  return <ImageFrames frames={figmaFrames} />;
+}
+
 export function ProjectVisuals({ slug }: { slug: string }) {
   if (slug === "uni-bot") return <UniBotVisuals />;
   if (slug === "amhobox") return <AmhoboxVisuals />;
+  if (slug === "figma-bloom") return <FigmaBloomVisuals />;
   return <WorkVisuals />;
 }

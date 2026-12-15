@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import tteugaeThumbnail from "@/assets/tteugae/thumbnail.webp";
 import uniBotThumbnail from "@/assets/unibot/thumbnail.webp";
 import amhoboxThumbnail from "@/assets/amhobox/thumbnail.webp";
+import figmaBloomThumbnail from "@/assets/figma-bloom/thumbnail.webp";
 
 export type PhaseId = "discover" | "define" | "ideate" | "solution";
 
@@ -328,6 +329,108 @@ export const works: Work[] = [
           {
             title: "디자인 시스템",
             body: "밝은 배경, 어두운 배경, 포인트 블루와 Pretendard·Inter로 버튼과 아이콘을 통일했습니다.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "figma-bloom",
+    year: "",
+    tag: "Motion",
+    title: "Figma : 피우고, 그리고, 마무리!",
+    summary:
+      "기획부터 개발까지 이어지는 피그마의 작업 과정을, 협업으로 자라는 온실에 빗대어 표현한 모션 작업입니다.",
+    role: "Direction · Design · Animation",
+    focus: "모션 · 스토리보드 · 스타일 프레임",
+    tools: ["Figma", "Blender", "After Effects", "Photoshop"],
+    href: "/projects/figma-bloom",
+    thumbnail: figmaBloomThumbnail,
+    thumbnailAlt:
+      "피우고, 그리고, 마무리! 썸네일. 온실 잔디 위를 오가는 피그마 도형과 Han Dayoung 프레임.",
+    coverClass: "bg-[#1f4d24]",
+    phases: [
+      {
+        id: "discover",
+        label: "Discover",
+        ko: "발견",
+        summary:
+          "피그마 안에서 기획, 디자인, 개발이 한곳으로 모이는 과정을 작업의 출발로 보았습니다.",
+        points: [
+          {
+            title: "한 공간의 흐름",
+            body: "기획부터 개발까지 한곳에서 이어지는 피그마의 올인원 워크플로우를 이야기의 축으로 잡았습니다.",
+          },
+          {
+            title: "피어나는 커서",
+            body: "스케치에서 피어나는 3D 커서는 팀원이 실시간으로 연결되어 함께 작업하는 장면을 상징합니다.",
+          },
+          {
+            title: "복잡한 작업 공간",
+            body: "오토 레이아웃, 다양한 툴, 플러그인이 한 화면에 겹치며 정돈이 필요한 워크스페이스가 보였습니다.",
+          },
+        ],
+      },
+      {
+        id: "define",
+        label: "Define",
+        ko: "정의",
+        summary:
+          "복잡한 작업 공간을 협업으로 자라는 하나의 온실로 정리하는 이야기로 범위를 고정했습니다.",
+        points: [
+          {
+            title: "온실이라는 비유",
+            body: "함께 가꾸는 온실처럼, 연결된 작업이 쌓이며 하나의 공간이 완성되는 과정을 표현합니다.",
+          },
+          {
+            title: "정돈되는 워크스페이스",
+            body: "도구와 플러그인으로 어수선한 화면이 하나의 온실로 모여드는 모습을 중심 장면으로 두었습니다.",
+          },
+          {
+            title: "세 단계",
+            body: "피우고, 그리고, 마무리. 싹을 틔우고, 장면을 그리고, 하나의 작업으로 끝맺는 순서로 정의했습니다.",
+          },
+        ],
+      },
+      {
+        id: "ideate",
+        label: "Ideate",
+        ko: "발상",
+        summary:
+          "스토리보드로 장면의 순서를 잡고, 스타일 프레임으로 책상과 온실의 톤을 맞췄습니다.",
+        points: [
+          {
+            title: "스토리보드",
+            body: "스케치에서 커서가 피어나고, 전송과 협업을 거쳐 화면이 완성되는 컷으로 흐름을 나눴습니다.",
+          },
+          {
+            title: "스타일 프레임",
+            body: "작업 책상, 모니터 속 그래픽, 온실이 같은 색과 소품 안에서 이어지도록 프레임을 그렸습니다.",
+          },
+          {
+            title: "도구가 움직이는 화면",
+            body: "화살표, 프레임, 스티커, 코멘트가 잔디 위를 오가며 협업의 움직임을 보여 줍니다.",
+          },
+        ],
+      },
+      {
+        id: "solution",
+        label: "Solution",
+        ko: "해결",
+        summary:
+          "히어로, 소개, 스토리보드, 스타일 프레임, 크레딧이 한 스크롤로 이어지게 정리했습니다.",
+        points: [
+          {
+            title: "히어로",
+            body: "온실 잔디 위에 피그마의 도형과 프레임을 올려, 협업이 피어나는 첫 장면을 만들었습니다.",
+          },
+          {
+            title: "과정이 보이는 보드",
+            body: "피그마 소개 아래에 스토리보드와 스타일 프레임을 두어, 스케치에서 완성 화면까지 따라가게 했습니다.",
+          },
+          {
+            title: "역할과 도구",
+            body: "연출, 디자인, 애니메이션을 맡았고, Figma · Blender · After Effects · Photoshop으로 만들었습니다.",
           },
         ],
       },
