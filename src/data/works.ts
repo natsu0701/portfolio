@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import tteugaeThumbnail from "@/assets/tteugae/thumbnail.webp";
 import uniBotThumbnail from "@/assets/unibot/thumbnail.webp";
+import amhoboxThumbnail from "@/assets/amhobox/thumbnail.webp";
 
 export type PhaseId = "discover" | "define" | "ideate" | "solution";
 
@@ -226,6 +227,107 @@ export const works: Work[] = [
           {
             title: "관리자 콘솔",
             body: "문서 등록, 임베딩, 검증 통과율과 학습된 문서 목록을 한 대시보드에서 봅니다.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "amhobox",
+    year: "",
+    tag: "UX/UI",
+    title: "AMHOBOX",
+    summary:
+      "흩어진 디지털 자산을 한곳에서 관리하고, 상속인을 지정해 원하는 데이터만 전달하는 통합 관리 애플리케이션입니다.",
+    role: "UI/UX 디자인",
+    focus: "데이터 관리 · 보안 · 상속",
+    tools: ["UI 디자인", "디자인 시스템"],
+    href: "/projects/amhobox",
+    thumbnail: amhoboxThumbnail,
+    thumbnailAlt: "AMHOBOX 썸네일. 데이터 자산 통합 관리 앱과 휴대폰 홈 화면.",
+    coverClass: "bg-[#d5d5d5]",
+    phases: [
+      {
+        id: "discover",
+        label: "Discover",
+        ko: "발견",
+        summary:
+          "계정, 파일, 사진이 기기마다 흩어져 있고, 그 데이터를 어떻게 남길지에 대한 필요가 함께 보였습니다.",
+        points: [
+          {
+            title: "흩어진 디지털 자산",
+            body: "로그인 정보, 사진, 문서가 여러 기기와 서비스에 나뉘어 한 번에 보기 어렵습니다.",
+          },
+          {
+            title: "관리와 상속",
+            body: "정리와 보안뿐 아니라, 데이터를 원하는 사람에게 남기는 일까지 하나의 문제로 이어집니다.",
+          },
+          {
+            title: "기대의 충돌",
+            body: "기억하기 쉬운 암호와 해킹 위험이 낮은 암호를 동시에 원한다는 점이 설계의 출발이었습니다.",
+          },
+        ],
+      },
+      {
+        id: "define",
+        label: "Define",
+        ko: "정의",
+        summary:
+          "데이터를 모아 관리하고, 상속할 항목만 지정인에게 전달한 뒤 나머지는 자동으로 지우게 범위를 고정했습니다.",
+        points: [
+          {
+            title: "한곳에서 관리",
+            body: "여러 종류의 데이터를 모아 분류하고, 필요한 사람에게 전달할 수 있어야 합니다.",
+          },
+          {
+            title: "선별된 상속",
+            body: "전부 넘기지 않고 일부만 지정인에게 전달한 뒤, 전달된 데이터는 자동 삭제되길 원합니다.",
+          },
+          {
+            title: "세 가지 과업",
+            body: "암호 생성, 데이터 관리, 데이터 상속을 이번 서비스가 풀 문제로 정의했습니다.",
+          },
+        ],
+      },
+      {
+        id: "ideate",
+        label: "Ideate",
+        ko: "발상",
+        summary:
+          "계정, 파일, 상속, 공유, 보안으로 요구를 묶고, 홈을 중심으로 메뉴를 펼쳤습니다.",
+        points: [
+          {
+            title: "분류 도구",
+            body: "아이콘, 사용자 태그, 그룹으로 데이터를 나누고 원하는 범위만 공유하게 했습니다.",
+          },
+          {
+            title: "요구의 묶음",
+            body: "계정·비밀번호, 파일, 상속·지정인, 공유·연동, 보안·안전성으로 필요한 기능을 나눴습니다.",
+          },
+          {
+            title: "메뉴 구조",
+            body: "홈 아래에 알림, 타일, 공유 그룹, 암호 생성, 검색, 내 정보를 두었습니다.",
+          },
+        ],
+      },
+      {
+        id: "solution",
+        label: "Solution",
+        ko: "해결",
+        summary:
+          "등록된 정보를 홈에서 보고, 상세와 상속 설정으로 들어가며, 같은 디자인 시스템으로 화면을 맞췄습니다.",
+        points: [
+          {
+            title: "홈과 상세",
+            body: "등록된 정보를 카테고리로 보고, 상세에서는 상속과 디지털 장치 예약을 다룹니다.",
+          },
+          {
+            title: "상속 흐름",
+            body: "원하는 사람만 지정해 데이터를 전달하고, 전달 이후의 삭제를 설정에 포함했습니다.",
+          },
+          {
+            title: "디자인 시스템",
+            body: "밝은 배경, 어두운 배경, 포인트 블루와 Pretendard·Inter로 버튼과 아이콘을 통일했습니다.",
           },
         ],
       },

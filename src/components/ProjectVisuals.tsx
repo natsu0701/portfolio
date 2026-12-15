@@ -2,17 +2,27 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
-import thumbnail from "@/assets/unibot/thumbnail.webp";
+import uniThumbnail from "@/assets/unibot/thumbnail.webp";
 import admin from "@/assets/unibot/admin.webp";
 import start from "@/assets/unibot/start.webp";
 import character from "@/assets/unibot/character.webp";
 import chat from "@/assets/unibot/chat.webp";
+import amhoThumbnail from "@/assets/amhobox/thumbnail.webp";
+import features from "@/assets/amhobox/features.webp";
+import overview from "@/assets/amhobox/overview.webp";
+import background from "@/assets/amhobox/background.webp";
+import problem from "@/assets/amhobox/problem.webp";
+import affinity from "@/assets/amhobox/affinity.webp";
+import menu from "@/assets/amhobox/menu.webp";
+import system from "@/assets/amhobox/system.webp";
 import { WorkVisuals } from "@/components/WorkVisuals";
 import { Icon } from "@/components/m3";
 
-const frames: { src: StaticImageData; alt: string; caption: string }[] = [
+type Frame = { src: StaticImageData; alt: string; caption: string };
+
+const uniFrames: Frame[] = [
   {
-    src: thumbnail,
+    src: uniThumbnail,
     alt: "Uni-Bot 썸네일. 학사 행정 AI 비서와 하트를 든 로봇 캐릭터.",
     caption: "썸네일",
   },
@@ -38,8 +48,51 @@ const frames: { src: StaticImageData; alt: string; caption: string }[] = [
   },
 ];
 
-function UniBotVisuals() {
-  const [zoomed, setZoomed] = useState<(typeof frames)[number] | null>(null);
+const amhoFrames: Frame[] = [
+  {
+    src: amhoThumbnail,
+    alt: "AMHOBOX 썸네일. 데이터 자산 통합 관리 앱과 휴대폰 홈 화면.",
+    caption: "썸네일",
+  },
+  {
+    src: features,
+    alt: "AMHOBOX 기능. 데이터 관리, 아이콘, 태그, 그룹, 상속 화면.",
+    caption: "주요 기능",
+  },
+  {
+    src: overview,
+    alt: "AMHOBOX 개요. 암호와 계정을 유산처럼 남기는 서비스 소개와 홈, 상세 화면.",
+    caption: "개요",
+  },
+  {
+    src: background,
+    alt: "AMHOBOX 배경. 데이터 관리와 상속 필요, 디지털 자산 가치에 대한 자료.",
+    caption: "배경",
+  },
+  {
+    src: problem,
+    alt: "AMHOBOX 문제 정의. 암호 생성, 데이터 관리, 데이터 상속과 프로젝트 목표.",
+    caption: "문제 정의",
+  },
+  {
+    src: affinity,
+    alt: "AMHOBOX 어피니티. 계정, 파일, 상속, 공유, 보안으로 묶은 요구.",
+    caption: "어피니티",
+  },
+  {
+    src: menu,
+    alt: "AMHOBOX 메뉴 트리. 홈을 중심으로 알림, 타일, 공유, 암호, 검색이 이어진다.",
+    caption: "메뉴 트리",
+  },
+  {
+    src: system,
+    alt: "AMHOBOX 디자인 시스템. 배경색, 포인트 블루, Pretendard와 Inter, 버튼.",
+    caption: "디자인 시스템",
+  },
+];
+
+function ImageFrames({ frames }: { frames: Frame[] }) {
+  const [zoomed, setZoomed] = useState<Frame | null>(null);
 
   useEffect(() => {
     if (!zoomed) return;
@@ -100,7 +153,16 @@ function UniBotVisuals() {
   );
 }
 
+function UniBotVisuals() {
+  return <ImageFrames frames={uniFrames} />;
+}
+
+function AmhoboxVisuals() {
+  return <ImageFrames frames={amhoFrames} />;
+}
+
 export function ProjectVisuals({ slug }: { slug: string }) {
   if (slug === "uni-bot") return <UniBotVisuals />;
+  if (slug === "amhobox") return <AmhoboxVisuals />;
   return <WorkVisuals />;
 }
