@@ -3,6 +3,7 @@ import tteugaeThumbnail from "@/assets/tteugae/thumbnail.webp";
 import uniBotThumbnail from "@/assets/unibot/thumbnail.webp";
 import amhoboxThumbnail from "@/assets/amhobox/thumbnail.webp";
 import figmaBloomThumbnail from "@/assets/figma-bloom/thumbnail.webp";
+import gardenThumbnail from "@/assets/garden/thumbnail.webp";
 
 export type PhaseId = "discover" | "define" | "ideate" | "solution";
 
@@ -431,6 +432,107 @@ export const works: Work[] = [
           {
             title: "역할과 도구",
             body: "연출, 디자인, 애니메이션을 맡았고, Figma · Blender · After Effects · Photoshop으로 만들었습니다.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "garden-of-oblivion",
+    year: "",
+    tag: "Animation",
+    title: "망각의 정원",
+    summary:
+      "안식을 위한 이들의 여정. 시듦과 소멸을 실패가 아닌 삶의 과정으로 바라보는 애니메이션입니다.",
+    role: "일러스트 · 애니메이션",
+    focus: "세계관 · 캐릭터 · 영상",
+    tools: ["Clip Studio Paint", "After Effects", "Flowframes"],
+    href: "/projects/garden-of-oblivion",
+    thumbnail: gardenThumbnail,
+    thumbnailAlt: "망각의 정원 타이틀. 푸른 모란 사이의 흰 글자와 안식을 위한 이들의 여정.",
+    coverClass: "bg-[#050818]",
+    phases: [
+      {
+        id: "discover",
+        label: "Discover",
+        ko: "발견",
+        summary:
+          "망자가 49일 동안 삶을 돌아보고 마무리하는 사유에서, 시듦을 실패로만 보는 시선을 마주했습니다.",
+        points: [
+          {
+            title: "49일의 사유",
+            body: "자신의 삶을 돌아보고 마무리하는 시간에서 작품의 질문이 시작됩니다.",
+          },
+          {
+            title: "피어남과 시듦",
+            body: "끝까지 피어나는 것을 성공으로, 시들고 사라지는 것을 실패로 여기는 기준이 보였습니다.",
+          },
+          {
+            title: "함께 있는 순간",
+            body: "삶에는 피어나는 순간만이 아니라, 시들고 사라지는 순간도 있습니다.",
+          },
+        ],
+      },
+      {
+        id: "define",
+        label: "Define",
+        ko: "정의",
+        summary:
+          "소멸을 집착에서 벗어나 삶을 마무리하는 과정으로 보고, 스스로 속도와 마지막을 고르는 이야기로 범위를 잡았습니다.",
+        points: [
+          {
+            title: "소멸의 의미",
+            body: "시듦을 실패로 두지 않고, 삶의 집착과 번뇌에서 벗어나 편안히 마무리하는 과정으로 봅니다.",
+          },
+          {
+            title: "선택의 자유",
+            body: "사회가 정한 성공보다, 각자 자신의 속도로 살고 삶의 마지막을 선택할 수 있기를 이야기합니다.",
+          },
+          {
+            title: "여정의 목표",
+            body: "단은 망자들과 함께 신에게 맞서, 원하는 방식으로 삶을 마무리할 자유를 되찾으려 합니다.",
+          },
+        ],
+      },
+      {
+        id: "ideate",
+        label: "Ideate",
+        ko: "발상",
+        summary:
+          "단, 설설, 망각의 신을 세우고, 모란꽃을 빼앗는 정원으로 만개만을 강요하는 세계를 그렸습니다.",
+        points: [
+          {
+            title: "단",
+            body: "이승의 태권도 선수였던 단은 저승에서 망각의 신을 알고, 정수를 빼앗기는 설을 막으려 합니다.",
+          },
+          {
+            title: "설설",
+            body: "사람을 돕다 저승에 온 설설은 신의 실체를 전한 뒤 정수를 잃고, 유리 꽃을 품은 채 정원에 묻힙니다.",
+          },
+          {
+            title: "망각의 신",
+            body: "망자의 가슴에 핀 모란을 공양받아 정수를 흡수하고, 그 일을 안식이라 속이며 영생을 잇습니다.",
+          },
+        ],
+      },
+      {
+        id: "solution",
+        label: "Solution",
+        ko: "해결",
+        summary:
+          "타이틀, 콘셉트, 시놉시스, 캐릭터 시트, 장면이 한 톤의 푸른 화면으로 이어지게 정리했습니다.",
+        points: [
+          {
+            title: "타이틀과 세계",
+            body: "푸른 모란 사이의 타이틀 아래, 콘셉트와 시놉시스로 소멸과 선택의 이야기를 먼저 보여 줍니다.",
+          },
+          {
+            title: "캐릭터",
+            body: "단, 설설, 망각의 신을 전신과 표정으로 나누어, 여정에 서는 인물을 구분했습니다.",
+          },
+          {
+            title: "장면과 도구",
+            body: "밤의 숲과 대면, 군중, 마지막 장면까지 이어 그렸고, Clip Studio Paint · After Effects · Flowframes로 만들었습니다.",
           },
         ],
       },

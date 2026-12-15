@@ -17,6 +17,13 @@ import menu from "@/assets/amhobox/menu.webp";
 import system from "@/assets/amhobox/system.webp";
 import figmaThumbnail from "@/assets/figma-bloom/thumbnail.webp";
 import figmaBoard from "@/assets/figma-bloom/board.webp";
+import gardenThumbnail from "@/assets/garden/thumbnail.webp";
+import gardenConcept from "@/assets/garden/concept.webp";
+import gardenSynopsis from "@/assets/garden/synopsis.webp";
+import gardenDan from "@/assets/garden/dan.webp";
+import gardenSeol from "@/assets/garden/seol.webp";
+import gardenGod from "@/assets/garden/god.webp";
+import gardenScenes from "@/assets/garden/frames.webp";
 import { WorkVisuals } from "@/components/WorkVisuals";
 import { Icon } from "@/components/m3";
 
@@ -168,6 +175,44 @@ const figmaFrames: Frame[] = [
   },
 ];
 
+const gardenFrames: Frame[] = [
+  {
+    src: gardenThumbnail,
+    alt: "망각의 정원 타이틀. 푸른 모란 사이의 흰 글자와 안식을 위한 이들의 여정.",
+    caption: "썸네일",
+  },
+  {
+    src: gardenConcept,
+    alt: "망각의 정원 콘셉트. 49일의 사유와 시듦을 실패로 보지 않는 이야기.",
+    caption: "콘셉트",
+  },
+  {
+    src: gardenSynopsis,
+    alt: "망각의 정원 시놉시스. 단과 망자들이 원하는 방식으로 삶을 마무리하려 한다.",
+    caption: "시놉시스",
+  },
+  {
+    src: gardenDan,
+    alt: "단 캐릭터 시트. 흰 도복의 전신, 턴어라운드, 표정.",
+    caption: "단",
+  },
+  {
+    src: gardenSeol,
+    alt: "설설 캐릭터 시트. 은발과 꽃 장식, 턴어라운드와 표정.",
+    caption: "설설",
+  },
+  {
+    src: gardenGod,
+    alt: "망각의 신 캐릭터. 모란 위의 신과 라인, 얼굴 디테일.",
+    caption: "망각의 신",
+  },
+  {
+    src: gardenScenes,
+    alt: "망각의 정원 장면. 숲, 대면, 군중, 마지막 컷까지 아홉 장면.",
+    caption: "장면",
+  },
+];
+
 function UniBotVisuals() {
   return <ImageFrames frames={uniFrames} />;
 }
@@ -180,9 +225,14 @@ function FigmaBloomVisuals() {
   return <ImageFrames frames={figmaFrames} />;
 }
 
+function GardenVisuals() {
+  return <ImageFrames frames={gardenFrames} />;
+}
+
 export function ProjectVisuals({ slug }: { slug: string }) {
   if (slug === "uni-bot") return <UniBotVisuals />;
   if (slug === "amhobox") return <AmhoboxVisuals />;
   if (slug === "figma-bloom") return <FigmaBloomVisuals />;
+  if (slug === "garden-of-oblivion") return <GardenVisuals />;
   return <WorkVisuals />;
 }
