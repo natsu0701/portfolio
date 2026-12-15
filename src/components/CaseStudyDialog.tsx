@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { PhaseId, Work } from "@/data/works";
 import { CaseStudyPhases } from "@/components/CaseStudyPhases";
 import { DoubleDiamond } from "@/components/DoubleDiamond";
-import { WorkVisuals } from "@/components/WorkVisuals";
+import { ProjectVisuals } from "@/components/ProjectVisuals";
 import { Chip, FilledLink, Icon, OutlinedLink } from "@/components/m3";
 
 export function CaseStudyDialog({
@@ -111,7 +111,9 @@ export function CaseStudyDialog({
           <div className="min-w-0">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <Chip>{work.tag}</Chip>
-              <span className="text-sm text-on-surface-variant">{work.year}</span>
+              {work.year ? (
+                <span className="text-sm text-on-surface-variant">{work.year}</span>
+              ) : null}
             </div>
             <h2
               id={titleId}
@@ -135,7 +137,7 @@ export function CaseStudyDialog({
 
         <div ref={scrollerRef} className="mt-5 min-h-0 flex-1 overflow-y-auto">
           <div className="px-5 sm:px-8">
-            <WorkVisuals />
+            <ProjectVisuals slug={work.slug} />
           </div>
           <div className="mt-10 px-5 sm:px-8">
             <dl className="grid gap-3 sm:grid-cols-3">

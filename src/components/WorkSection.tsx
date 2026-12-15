@@ -1,9 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useState } from "react";
 import { works, type Work } from "@/data/works";
 import { CaseStudyDialog } from "@/components/CaseStudyDialog";
-import { WorkThumbnail } from "@/components/WorkVisuals";
 import { Chip, Icon } from "@/components/m3";
 
 export function WorkSection() {
@@ -36,13 +36,20 @@ export function WorkSection() {
                 onClick={() => setSelected(work)}
                 className="group flex w-full flex-col overflow-hidden rounded-[24px] bg-surface text-left shadow-[0_1px_2px_rgba(0,0,0,0.12),0_2px_8px_rgba(0,0,0,0.08)] transition hover:shadow-[0_2px_6px_rgba(0,0,0,0.16),0_8px_24px_rgba(0,0,0,0.1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black md:flex-row"
               >
-                <div className="w-full shrink-0 overflow-hidden bg-[#f3b7b0] md:w-[58%]">
-                  <WorkThumbnail className="h-auto w-full" />
+                <div className={`w-full shrink-0 overflow-hidden md:w-[58%] ${work.coverClass}`}>
+                  <Image
+                    src={work.thumbnail}
+                    alt={work.thumbnailAlt}
+                    className="h-auto w-full"
+                    sizes="(min-width: 768px) 640px, 100vw"
+                  />
                 </div>
                 <div className="flex flex-1 flex-col p-6 md:p-8">
                   <div className="mb-6 flex items-center justify-between gap-3">
                     <Chip>{work.tag}</Chip>
-                    <span className="text-sm text-on-surface-variant">{work.year}</span>
+                    {work.year ? (
+                      <span className="text-sm text-on-surface-variant">{work.year}</span>
+                    ) : null}
                   </div>
                   <h3 className="text-2xl font-medium leading-snug tracking-tight text-on-surface">
                     {work.title}

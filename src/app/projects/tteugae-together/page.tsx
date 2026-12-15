@@ -5,7 +5,7 @@ import { CaseStudyPhases } from "@/components/CaseStudyPhases";
 import { DoubleDiamond } from "@/components/DoubleDiamond";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { WorkVisuals } from "@/components/WorkVisuals";
+import { ProjectVisuals } from "@/components/ProjectVisuals";
 import { Chip, FilledLink, Icon } from "@/components/m3";
 import { getWork } from "@/data/works";
 
@@ -35,7 +35,7 @@ export default function TteugaeTogetherPage() {
 
           <div className="mt-8 flex flex-wrap items-center gap-2">
             <Chip>{work.tag}</Chip>
-            <span className="text-sm text-on-surface-variant">{work.year}</span>
+            {work.year ? <span className="text-sm text-on-surface-variant">{work.year}</span> : null}
           </div>
           <h1 className="mt-4 max-w-3xl text-[clamp(2.25rem,6vw,3.75rem)] font-medium leading-[1.12] tracking-tight text-on-surface">
             {work.title}
@@ -58,7 +58,7 @@ export default function TteugaeTogetherPage() {
           </dl>
 
           <div className="mt-10">
-            <WorkVisuals />
+            <ProjectVisuals slug={work.slug} />
           </div>
 
           <div className="mt-12">
