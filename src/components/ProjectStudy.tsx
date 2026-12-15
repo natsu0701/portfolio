@@ -62,13 +62,12 @@ export function ProjectStudy({ work }: { work: Work }) {
         </button>
       </div>
 
-      <section className="relative h-[100dvh] w-full bg-black">
+      <section className="relative w-full bg-black">
         <Image
           src={work.thumbnail}
           alt={work.thumbnailAlt}
-          fill
           priority
-          className="object-cover"
+          className="h-auto w-full"
           sizes="100vw"
         />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-6 pt-24 pb-8 text-white md:px-12">

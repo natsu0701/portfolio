@@ -14,19 +14,18 @@ export function RelatedProjects({ currentSlug }: { currentSlug: string }) {
           다른 프로젝트
         </h2>
       </div>
-      <ul className="grid grid-cols-2 gap-1">
+      <ul className="grid grid-cols-1 items-start gap-1 sm:grid-cols-2">
         {others.map((work) => (
           <li key={work.slug}>
             <Link
               href={work.href}
-              className="group relative block aspect-[4/5] overflow-hidden bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white sm:aspect-[16/10]"
+              className="group relative block bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
             >
               <Image
                 src={work.thumbnail}
                 alt=""
-                fill
-                className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                sizes="(min-width: 640px) 50vw, 50vw"
+                className="h-auto w-full"
+                sizes="(min-width: 640px) 50vw, 100vw"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
               <span className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-6">
