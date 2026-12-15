@@ -79,9 +79,9 @@ export function ProjectStudy({ work }: { work: Work }) {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-[760px] px-6 py-14 md:py-20">
-        <p className="text-lg leading-8 text-on-surface md:text-xl">{work.summary}</p>
-        <dl className="mt-10 grid gap-8 sm:grid-cols-3">
+      <div className="w-full px-6 py-14 md:px-10 md:py-20">
+        <p className="text-2xl leading-snug text-on-surface md:text-4xl">{work.summary}</p>
+        <dl className="mt-12 grid gap-8 sm:grid-cols-3">
           {[
             { label: "Role", value: work.role },
             { label: "Focus", value: work.focus },
@@ -99,7 +99,7 @@ export function ProjectStudy({ work }: { work: Work }) {
 
       <ProjectVisuals slug={work.slug} hideFirst />
 
-      <div className="mx-auto w-full max-w-[760px] px-6 py-16 md:py-24">
+      <div className="w-full px-6 py-16 md:px-10 md:py-24">
         <DoubleDiamond />
         <div className="mt-14">
           <CaseStudyPhases work={work} idPrefix="page-" />

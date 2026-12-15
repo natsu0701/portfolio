@@ -8,7 +8,7 @@ export function RelatedProjects({ currentSlug }: { currentSlug: string }) {
 
   return (
     <section className="bg-black" aria-labelledby="related-title">
-      <div className="px-6 pt-14 pb-6 md:px-12">
+      <div className="px-6 pt-14 pb-6 md:px-10">
         <p className="text-sm font-medium tracking-[0.14em] text-white/70 uppercase">More work</p>
         <h2 id="related-title" className="mt-2 text-3xl font-medium tracking-tight text-white">
           다른 프로젝트

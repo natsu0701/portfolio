@@ -26,7 +26,7 @@ export function Header() {
         elevated ? "shadow-[0_1px_2px_rgba(0,0,0,0.12),0_1px_3px_rgba(0,0,0,0.08)]" : ""
       }`}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between px-4 sm:px-6">
+      <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 md:px-10">
         <Link href="/" className="flex items-center gap-2 text-[1.375rem] font-medium tracking-tight text-on-surface">
           <span className="h-3 w-3 rounded-full bg-primary" aria-hidden="true" />
           한다영

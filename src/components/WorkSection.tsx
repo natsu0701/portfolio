@@ -5,7 +5,7 @@ import { works } from "@/data/works";
 export function WorkSection() {
   return (
     <section id="work" className="bg-surface" aria-labelledby="work-title">
-      <div className="mx-auto w-full max-w-[1440px] px-6 pt-16 pb-6 md:pt-24">
+      <div className="w-full px-6 pt-16 pb-6 md:px-10 md:pt-24">
         <p className="mb-3 text-sm font-medium text-on-surface-variant">Selected work</p>
         <h2
           id="work-title"

@@ -10,7 +10,7 @@ const skills = [
 export function About() {
   return (
     <section id="about" className="bg-surface" aria-labelledby="about-title">
-      <div className="mx-auto w-full max-w-[1120px] px-6 py-20 md:py-28">
+      <div className="w-full px-6 py-20 md:px-10 md:py-28">
         <p className="mb-3 text-sm font-medium text-on-surface-variant">Profile</p>
         <h2
           id="about-title"

@@ -30,7 +30,7 @@ export function CaseStudyPhases({
           >
             {phase.label}
           </h3>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-on-surface">{phase.summary}</p>
+          <p className="mt-3 text-base leading-7 text-on-surface">{phase.summary}</p>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
             {phase.points.map((point) => (
               <li

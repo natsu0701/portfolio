@@ -5,7 +5,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-outline bg-surface text-on-surface">
-      <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-6 py-14 md:flex-row md:items-start md:justify-between">
+      <div className="flex w-full flex-col gap-8 px-6 py-14 md:flex-row md:items-start md:justify-between md:px-10">
         <div>
           <p className="text-sm font-medium">한다영</p>
           <p className="mt-2 max-w-sm text-sm leading-6 text-on-surface-variant">
@@ -22,7 +22,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="border-t border-outline">
-        <p className="mx-auto max-w-[1120px] px-6 py-5 text-xs text-on-surface-variant">
+        <p className="px-6 py-5 text-xs text-on-surface-variant md:px-10">
           © {year} 한다영
         </p>
       </div>

@@ -8,7 +8,6 @@ import poster2 from "@/assets/tteugae/poster-2.webp";
 import screenHome from "@/assets/tteugae/screen-home.webp";
 import screenBag from "@/assets/tteugae/screen-bag.webp";
 import screenGauge from "@/assets/tteugae/screen-gauge.webp";
-import { Icon } from "@/components/m3";
 
 const screens: { src: StaticImageData; alt: string; caption: string }[] = [
   {
@@ -114,22 +113,25 @@ export function WorkVisuals({ hideFirst = false }: { hideFirst?: boolean }) {
       </ul>
 
       {zoomed ? (
-        <div className="fixed inset-0 z-[60] flex flex-col bg-black/80 p-4 sm:p-8">
-          <div className="mb-3 flex justify-end">
+        <div className="fixed inset-0 z-[60] flex flex-col bg-black">
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-end p-4">
             <button
               type="button"
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-surface px-4 text-sm font-medium text-on-surface"
+              className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-medium text-black"
               onClick={() => setZoomed(null)}
             >
               닫기
-              <Icon name="close" />
+              <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+                <path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
             </button>
           </div>
           <div className="min-h-0 flex-1 overflow-auto">
             <Image
               src={zoomed}
               alt="뜨개러투게더 내용 포스터 원본 비율"
-              className="mx-auto h-auto w-full max-w-[1100px]"
+              className="h-auto w-full"
+              sizes="100vw"
             />
           </div>
         </div>
