@@ -100,7 +100,7 @@ const amhoFrames: Frame[] = [
   },
 ];
 
-function ImageFrames({ frames }: { frames: Frame[] }) {
+function ImageFrames({ frames, hideFirst = false }: { frames: Frame[]; hideFirst?: boolean }) {
   const [zoomed, setZoomed] = useState<Frame | null>(null);
 
   useEffect(() => {
@@ -115,28 +115,17 @@ function ImageFrames({ frames }: { frames: Frame[] }) {
     return () => document.removeEventListener("keydown", onKey, true);
   }, [zoomed]);
 
+  const visible = hideFirst ? frames.slice(1) : frames;
+
   return (
-    <div className="flex flex-col gap-8">
-      {frames.map((frame) => (
-        <figure key={frame.caption} className="overflow-hidden rounded-[24px] border border-outline bg-surface">
+    <div className="flex flex-col bg-black">
+      {visible.map((frame) => (
+        <figure key={frame.caption} className="relative">
           <button type="button" className="block w-full text-left" onClick={() => setZoomed(frame)}>
-            <Image
-              src={frame.src}
-              alt={frame.alt}
-              className="h-auto w-full"
-              sizes="(min-width: 1120px) 1040px, 100vw"
-            />
+            <Image src={frame.src} alt={frame.alt} className="h-auto w-full" sizes="100vw" />
           </button>
-          <figcaption className="flex items-center justify-between gap-3 px-5 py-4 text-sm text-on-surface">
-            <span>{frame.caption}</span>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 font-medium hover:underline"
-              onClick={() => setZoomed(frame)}
-            >
-              크게 보기
-              <Icon name="arrow_outward" className="text-[18px]" />
-            </button>
+          <figcaption className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">
+            {frame.caption}
           </figcaption>
         </figure>
       ))}
@@ -213,26 +202,26 @@ const gardenFrames: Frame[] = [
   },
 ];
 
-function UniBotVisuals() {
-  return <ImageFrames frames={uniFrames} />;
+function UniBotVisuals({ hideFirst }: { hideFirst?: boolean }) {
+  return <ImageFrames frames={uniFrames} hideFirst={hideFirst} />;
 }
 
-function AmhoboxVisuals() {
-  return <ImageFrames frames={amhoFrames} />;
+function AmhoboxVisuals({ hideFirst }: { hideFirst?: boolean }) {
+  return <ImageFrames frames={amhoFrames} hideFirst={hideFirst} />;
 }
 
-function FigmaBloomVisuals() {
-  return <ImageFrames frames={figmaFrames} />;
+function FigmaBloomVisuals({ hideFirst }: { hideFirst?: boolean }) {
+  return <ImageFrames frames={figmaFrames} hideFirst={hideFirst} />;
 }
 
-function GardenVisuals() {
-  return <ImageFrames frames={gardenFrames} />;
+function GardenVisuals({ hideFirst }: { hideFirst?: boolean }) {
+  return <ImageFrames frames={gardenFrames} hideFirst={hideFirst} />;
 }
 
-export function ProjectVisuals({ slug }: { slug: string }) {
-  if (slug === "uni-bot") return <UniBotVisuals />;
-  if (slug === "amhobox") return <AmhoboxVisuals />;
-  if (slug === "figma-bloom") return <FigmaBloomVisuals />;
-  if (slug === "garden-of-oblivion") return <GardenVisuals />;
-  return <WorkVisuals />;
+export function ProjectVisuals({ slug, hideFirst = false }: { slug: string; hideFirst?: boolean }) {
+  if (slug === "uni-bot") return <UniBotVisuals hideFirst={hideFirst} />;
+  if (slug === "amhobox") return <AmhoboxVisuals hideFirst={hideFirst} />;
+  if (slug === "figma-bloom") return <FigmaBloomVisuals hideFirst={hideFirst} />;
+  if (slug === "garden-of-oblivion") return <GardenVisuals hideFirst={hideFirst} />;
+  return <WorkVisuals hideFirst={hideFirst} />;
 }

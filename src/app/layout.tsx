@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
+import { SiteHistory } from "@/components/SiteHistory";
 import "./globals.css";
 
 const roboto = Roboto({
@@ -24,6 +25,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${roboto.variable} h-full`} data-scroll-behavior="smooth">
       <body className={`${roboto.className} flex min-h-full flex-col bg-surface text-on-surface antialiased`}>
+        <SiteHistory />
         {children}
       </body>
     </html>

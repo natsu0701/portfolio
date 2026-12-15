@@ -1,76 +1,55 @@
-"use client";
-
 import Image from "next/image";
-import { useCallback, useState } from "react";
-import { works, type Work } from "@/data/works";
-import { CaseStudyDialog } from "@/components/CaseStudyDialog";
-import { Chip, Icon } from "@/components/m3";
+import Link from "next/link";
+import { works } from "@/data/works";
 
 export function WorkSection() {
-  const [selected, setSelected] = useState<Work | null>(null);
-  const close = useCallback(() => setSelected(null), []);
-
   return (
-    <section id="work" className="bg-surface-container" aria-labelledby="work-title">
-      <div className="mx-auto w-full max-w-[1120px] px-6 py-20 md:py-28">
-        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="mb-3 text-sm font-medium text-on-surface-variant">Selected work</p>
-            <h2
-              id="work-title"
-              className="text-[2rem] font-medium leading-tight tracking-tight text-on-surface md:text-4xl"
-            >
-              Work
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-6 text-on-surface-variant">
-            카드를 누르면 Discover, Define, Ideate, Solution 순서로 케이스 스터디를 읽을 수 있습니다.
-          </p>
-        </div>
-
-        <ul className="grid gap-6">
-          {works.map((work) => (
-            <li key={work.slug}>
-              <button
-                type="button"
-                onClick={() => setSelected(work)}
-                className="group flex w-full flex-col overflow-hidden rounded-[24px] bg-surface text-left shadow-[0_1px_2px_rgba(0,0,0,0.12),0_2px_8px_rgba(0,0,0,0.08)] transition hover:shadow-[0_2px_6px_rgba(0,0,0,0.16),0_8px_24px_rgba(0,0,0,0.1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black md:flex-row"
-              >
-                <div className={`w-full shrink-0 overflow-hidden md:w-[58%] ${work.coverClass}`}>
-                  <Image
-                    src={work.thumbnail}
-                    alt={work.thumbnailAlt}
-                    className="h-auto w-full"
-                    sizes="(min-width: 768px) 640px, 100vw"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <div className="mb-6 flex items-center justify-between gap-3">
-                    <Chip>{work.tag}</Chip>
-                    {work.year ? (
-                      <span className="text-sm text-on-surface-variant">{work.year}</span>
-                    ) : null}
-                  </div>
-                  <h3 className="text-2xl font-medium leading-snug tracking-tight text-on-surface">
-                    {work.title}
-                  </h3>
-                  <p className="mt-3 flex-1 text-sm leading-6 text-on-surface-variant">{work.summary}</p>
-                  <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-on-surface">
-                    케이스 스터디
-                    <Icon
-                      name="arrow_forward"
-                      className="text-[20px] transition group-hover:translate-x-0.5"
-                    />
-                  </span>
-                </div>
-              </button>
-            </li>
-          ))}
-        </ul>
+    <section id="work" className="bg-surface" aria-labelledby="work-title">
+      <div className="mx-auto w-full max-w-[1440px] px-6 pt-16 pb-6 md:pt-24">
+        <p className="mb-3 text-sm font-medium text-on-surface-variant">Selected work</p>
+        <h2
+          id="work-title"
+          className="text-[2rem] font-medium leading-tight tracking-tight text-on-surface md:text-4xl"
+        >
+          Work
+        </h2>
       </div>
-      {selected ? (
-        <CaseStudyDialog key={selected.slug} work={selected} onClose={close} onSelect={setSelected} />
-      ) : null}
+
+      <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+        {works.map((work, index) => {
+          const featured = index === 0;
+          return (
+            <li key={work.slug} className={featured ? "sm:col-span-2" : ""}>
+              <Link
+                href={work.href}
+                className={`group relative block overflow-hidden bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white ${
+                  featured ? "aspect-[4/5] sm:aspect-[16/8]" : "aspect-[4/5]"
+                }`}
+              >
+                <Image
+                  src={work.thumbnail}
+                  alt={work.thumbnailAlt}
+                  fill
+                  priority={featured}
+                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                  sizes={featured ? "100vw" : "(min-width: 640px) 50vw, 100vw"}
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-8">
+                  <span className="text-xs font-medium tracking-[0.14em] uppercase">{work.tag}</span>
+                  <span
+                    className={`mt-2 block font-medium leading-tight tracking-tight ${
+                      featured ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"
+                    }`}
+                  >
+                    {work.title}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

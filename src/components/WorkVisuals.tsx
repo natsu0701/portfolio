@@ -46,7 +46,7 @@ export function WorkThumbnail({
   );
 }
 
-export function WorkVisuals() {
+export function WorkVisuals({ hideFirst = false }: { hideFirst?: boolean }) {
   const [zoomed, setZoomed] = useState<StaticImageData | null>(null);
 
   useEffect(() => {
@@ -62,23 +62,29 @@ export function WorkVisuals() {
   }, [zoomed]);
 
   return (
-    <div className="flex flex-col gap-8">
-      <figure>
-        <WorkThumbnail className="h-auto w-full rounded-[24px]" priority />
-        <figcaption className="mt-3 text-sm text-on-surface-variant">썸네일</figcaption>
-      </figure>
+    <div className="flex flex-col bg-black">
+      {hideFirst ? null : (
+        <figure className="relative">
+          <WorkThumbnail className="h-auto w-full" priority />
+          <figcaption className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">
+            썸네일
+          </figcaption>
+        </figure>
+      )}
 
-      <figure>
+      <figure className="relative">
         <Image
           src={poster1}
           alt="뜨개러투게더 포스터. 태블릿 가이드와 뜨개질의 진입장벽을 낮추는 서비스 소개."
-          className="h-auto w-full rounded-[24px]"
-          sizes="(min-width: 1120px) 1040px, 100vw"
+          className="h-auto w-full"
+          sizes="100vw"
         />
-        <figcaption className="mt-3 text-sm text-on-surface-variant">포스터</figcaption>
+        <figcaption className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">
+          포스터
+        </figcaption>
       </figure>
 
-      <figure className="overflow-hidden rounded-[24px] border border-outline bg-surface">
+      <figure className="relative">
         <button
           type="button"
           className="block w-full text-left"
@@ -88,42 +94,24 @@ export function WorkVisuals() {
             src={poster2}
             alt="뜨개러투게더 내용 포스터. 배경, 문제, 인사이트, 페르소나, 사용자 조사, 스타일 가이드, 더블 다이아몬드."
             className="h-auto w-full"
-            sizes="(min-width: 1120px) 1040px, 100vw"
+            sizes="100vw"
           />
         </button>
-        <figcaption className="flex items-center justify-between gap-3 px-5 py-4 text-sm text-on-surface">
-          <span>내용 포스터 · 리서치와 프로세스</span>
-          <button
-            type="button"
-            className="inline-flex items-center gap-1 font-medium hover:underline"
-            onClick={() => setZoomed(poster2)}
-          >
-            크게 보기
-            <Icon name="arrow_outward" className="text-[18px]" />
-          </button>
+        <figcaption className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">
+          내용 포스터
         </figcaption>
       </figure>
 
-      <div>
-        <p className="text-sm font-medium text-on-surface">화면</p>
-        <ul className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible">
-          {screens.map((screen, index) => (
-            <li key={screen.caption} className="w-[78%] shrink-0 snap-center sm:w-[46%] lg:w-auto">
-              <figure className="overflow-hidden rounded-[24px] bg-surface-container">
-                <Image
-                  src={screen.src}
-                  alt={screen.alt}
-                  className="h-auto w-full"
-                  sizes="(min-width: 1024px) 320px, 80vw"
-                />
-                <figcaption className="px-4 py-3 text-sm font-medium text-on-surface">
-                  0{index + 1} {screen.caption}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="grid grid-cols-1 gap-1 sm:grid-cols-3">
+        {screens.map((screen) => (
+          <li key={screen.caption} className="relative">
+            <Image src={screen.src} alt={screen.alt} className="h-auto w-full" sizes="(min-width: 640px) 33vw, 100vw" />
+            <p className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">
+              {screen.caption}
+            </p>
+          </li>
+        ))}
+      </ul>
 
       {zoomed ? (
         <div className="fixed inset-0 z-[60] flex flex-col bg-black/80 p-4 sm:p-8">
