@@ -68,7 +68,9 @@ export function WorkSection() {
           ))}
         </ul>
       </div>
-      {selected ? <CaseStudyDialog work={selected} onClose={close} /> : null}
+      {selected ? (
+        <CaseStudyDialog key={selected.slug} work={selected} onClose={close} onSelect={setSelected} />
+      ) : null}
     </section>
   );
 }

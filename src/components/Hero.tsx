@@ -1,4 +1,4 @@
-import { FilledLink, OutlinedLink } from "@/components/m3";
+import { FilledLink } from "@/components/m3";
 
 export function Hero() {
   return (
@@ -23,7 +23,6 @@ export function Hero() {
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
           <FilledLink href="/#work">작업 보기</FilledLink>
-          <OutlinedLink href="/#contact">연락하기</OutlinedLink>
         </div>
       </div>
     </section>

@@ -19,9 +19,6 @@ export function Footer() {
           <Link href="/#about" className="hover:underline">
             About
           </Link>
-          <Link href="/#contact" className="hover:underline">
-            Contact
-          </Link>
         </nav>
       </div>
       <div className="border-t border-outline">

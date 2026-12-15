@@ -6,7 +6,8 @@ import { DoubleDiamond } from "@/components/DoubleDiamond";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ProjectVisuals } from "@/components/ProjectVisuals";
-import { Chip, FilledLink, Icon } from "@/components/m3";
+import { RelatedProjects } from "@/components/RelatedProjects";
+import { Chip, Icon } from "@/components/m3";
 import { getWork } from "@/data/works";
 
 const work = getWork("tteugae-together");
@@ -69,9 +70,7 @@ export default function TteugaeTogetherPage() {
             <CaseStudyPhases work={work} idPrefix="page-" />
           </div>
 
-          <div className="mt-14">
-            <FilledLink href="/#contact">연락하기</FilledLink>
-          </div>
+          <RelatedProjects currentSlug={work.slug} />
         </article>
       </main>
       <Footer />

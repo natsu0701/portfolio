@@ -1,19 +1,21 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { PhaseId, Work } from "@/data/works";
 import { CaseStudyPhases } from "@/components/CaseStudyPhases";
 import { DoubleDiamond } from "@/components/DoubleDiamond";
 import { ProjectVisuals } from "@/components/ProjectVisuals";
-import { Chip, FilledLink, Icon, OutlinedLink } from "@/components/m3";
+import { RelatedProjects } from "@/components/RelatedProjects";
+import { Chip, Icon, OutlinedLink } from "@/components/m3";
 
 export function CaseStudyDialog({
   work,
   onClose,
+  onSelect,
 }: {
   work: Work;
   onClose: () => void;
+  onSelect: (work: Work) => void;
 }) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -92,22 +94,15 @@ export function CaseStudyDialog({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
-      <button
-        type="button"
-        tabIndex={-1}
-        className="absolute inset-0 bg-black/40"
-        aria-label="케이스 스터디 닫기"
-        onClick={onClose}
-      />
+    <div className="fixed inset-0 z-50 bg-surface">
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="m3-dialog-panel relative flex max-h-[100dvh] w-full flex-col overflow-hidden bg-surface shadow-[0_8px_28px_rgba(0,0,0,0.22)] sm:max-h-[min(920px,calc(100dvh-48px))] sm:max-w-[1040px] sm:rounded-[28px]"
+        className="m3-dialog-panel flex h-full min-h-0 flex-col bg-surface"
       >
-        <div className="flex items-start justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7">
+        <div className="mx-auto flex w-full max-w-[1120px] items-start justify-between gap-4 px-6 pt-5 sm:pt-7">
           <div className="min-w-0">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <Chip>{work.tag}</Chip>
@@ -136,10 +131,10 @@ export function CaseStudyDialog({
         </div>
 
         <div ref={scrollerRef} className="mt-5 min-h-0 flex-1 overflow-y-auto">
-          <div className="px-5 sm:px-8">
+          <div className="mx-auto w-full max-w-[1120px] px-6">
             <ProjectVisuals slug={work.slug} />
           </div>
-          <div className="mt-10 px-5 sm:px-8">
+          <div className="mx-auto mt-10 w-full max-w-[1120px] px-6">
             <dl className="grid gap-3 sm:grid-cols-3">
               {[
                 { label: "Role", value: work.role },
@@ -157,7 +152,8 @@ export function CaseStudyDialog({
             </div>
           </div>
 
-          <div className="sticky top-0 z-10 mt-4 border-y border-outline bg-surface/95 px-5 py-3 backdrop-blur sm:px-8">
+          <div className="sticky top-0 z-10 mt-4 border-y border-outline bg-surface/95 py-3 backdrop-blur">
+            <div className="mx-auto w-full max-w-[1120px] px-6">
             <div className="flex gap-2 overflow-x-auto" role="tablist" aria-label="더블 다이아몬드 단계">
               {work.phases.map((phase) => {
                 const selected = active === phase.id;
@@ -179,25 +175,18 @@ export function CaseStudyDialog({
                 );
               })}
             </div>
+            </div>
           </div>
 
-          <div className="px-5 py-8 sm:px-8 sm:py-10">
+          <div className="mx-auto w-full max-w-[1120px] px-6 py-8 sm:py-10">
             <CaseStudyPhases work={work} idPrefix="case-" />
-            <div className="mt-12 flex flex-wrap gap-3 border-t border-outline pt-6">
+            <div className="mt-12">
               <OutlinedLink href={work.href} onClick={onClose}>
                 페이지로 보기
                 <Icon name="arrow_outward" className="text-[20px]" />
               </OutlinedLink>
-              <FilledLink href="/#contact" onClick={onClose}>
-                연락하기
-              </FilledLink>
             </div>
-            <p className="mt-4 text-xs text-on-surface-variant">
-              <Link href={work.href} className="underline" onClick={onClose}>
-                {work.title}
-              </Link>
-              의 전체 케이스 스터디로 이동합니다.
-            </p>
+            <RelatedProjects currentSlug={work.slug} onSelect={onSelect} />
           </div>
         </div>
       </div>

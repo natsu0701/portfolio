@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FilledLink, Icon } from "@/components/m3";
+import { Icon } from "@/components/m3";
 
 const links = [
   { href: "/#work", label: "Work" },
   { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 export function Header() {
@@ -43,9 +42,6 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <FilledLink href="/#contact" className="ml-2">
-            문의하기
-          </FilledLink>
         </nav>
 
         <button
@@ -73,9 +69,6 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
-            <FilledLink href="/#contact" className="mt-2" onClick={() => setOpen(false)}>
-              문의하기
-            </FilledLink>
           </nav>
         </div>
       ) : null}
