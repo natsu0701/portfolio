@@ -47,6 +47,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Pages is still set to publish the main branch. That Jekyll build
+      # finishes after this workflow and replaces the site, so wait it out
+      # and publish the static export last.
+      - name: Wait for the branch Pages build
+        run: sleep 120
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
